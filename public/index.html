@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fintech - Acompanhamento de Gastos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginContainer" class="container login-container">
+    <div class="login-box">
+      <h1>💰 Sistema de Gastos</h1>
+      <p class="subtitle">RAFAEL & AMANDA</p>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Usuário:</label>
+          <select id="username" required>
+            <option value="">Selecione um usuário</option>
+            <option value="RAFAEL">RAFAEL</option>
+            <option value="AMANDA">AMANDA</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Senha:</label>
+          <input type="password" id="password" placeholder="Digite a senha" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <p id="errorMsg" class="error-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="appContainer" class="container app-container" style="display: none;">
+    <!-- Navegação -->
+    <nav class="navbar">
+      <div class="navbar-content">
+        <h1>💰 Meus Gastos</h1>
+        <div class="navbar-user">
+          <span id="currentUser"></span>
+          <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      <!-- Dashboard -->
+      <section id="dashboardSection" class="dashboard">
+        <h2>Dashboard</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Últimos 30 Dias</h3>
+            <p id="total30" class="stat-value">R$ 0,00</p>
+          </div>
+          <div class="stat-card">
+            <h3>Média Por Dia</h3>
+            <p id="mediaGasto" class="stat-value">R$ 0,00</p>
+          </div>
+          <div class="stat-card">
+            <h3>Previsão Próximo Mês</h3>
+            <p id="previsao" class="stat-value">R$ 0,00</p>
+          </div>
+        </div>
+
+        <!-- Gasto por Categoria -->
+        <div class="chart-container">
+          <h3>Gastos por Categoria</h3>
+          <canvas id="categoryChart"></canvas>
+          <div id="categoryList" class="category-list"></div>
+        </div>
+      </section>
+
+      <!-- Adicionar Gasto -->
+      <section class="form-section">
+        <h2>Adicionar Gasto</h2>
+        <form id="gastoForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="descricao">Descrição:</label>
+              <input type="text" id="descricao" placeholder="Ex: Supermercado" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="valor">Valor (R$):</label>
+              <input type="number" id="valor" placeholder="0.00" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoria:</label>
+              <select id="categoria" required>
+                <option value="">Selecione uma categoria</option>
+                <option value="Alimentação">Alimentação</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Moradia">Moradia</option>
+                <option value="Entretenimento">Entretenimento</option>
+                <option value="Educação">Educação</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="data">Data:</label>
+              <input type="date" id="data" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista de Gastos -->
+      <section class="list-section">
+        <h2>Histórico de Gastos</h2>
+        <div class="filter-section">
+          <input type="month" id="filterMonth" placeholder="Filtrar por mês">
+          <button id="clearFilterBtn" class="btn btn-secondary">Limpar Filtro</button>
+        </div>
+        <div id="gastosList" class="gastos-list">
+          <p class="empty-msg">Nenhum gasto registrado</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de Edição -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Editar Gasto</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label for="editDescricao">Descrição:</label>
+          <input type="text" id="editDescricao" required>
+        </div>
+        <div class="form-group">
+          <label for="editValor">Valor (R$):</label>
+          <input type="number" id="editValor" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="editCategoria">Categoria:</label>
+          <select id="editCategoria" required>
+            <option value="Alimentação">Alimentação</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Moradia">Moradia</option>
+            <option value="Entretenimento">Entretenimento</option>
+            <option value="Educação">Educação</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editData">Data:</label>
+          <input type="date" id="editData" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <button type="button" id="deleteBtn" class="btn btn-danger">Deletar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

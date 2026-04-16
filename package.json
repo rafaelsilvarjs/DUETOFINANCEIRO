@@ -1,0 +1,43 @@
+{
+  "name": "fintech-gasto",
+  "version": "2.0.0",
+  "description": "Sistema profissional de acompanhamento de gastos",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "server": "node backend/server.js",
+    "dev:full": "concurrently \"npm run server\" \"npm run dev\"",
+    "dev:vscode": "node scripts/dev-vscode.js",
+    "backup:db": "node -e \"require('./backend/backup').createBackup('manual-cli').then((file) => console.log(file || 'SEM_BANCO')).catch((error) => { console.error(error); process.exit(1); })\""
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "body-parser": "^1.20.2",
+    "clsx": "^2.0.0",
+    "cors": "^2.8.5",
+    "date-fns": "^2.30.0",
+    "express": "^4.18.2",
+    "framer-motion": "^10.16.16",
+    "lucide-react": "^0.292.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "recharts": "^2.10.3",
+    "sqlite3": "^5.1.6",
+    "tailwind-merge": "^2.2.0",
+    "zustand": "^4.4.1"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.24",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8"
+  }
+}

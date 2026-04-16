@@ -1,0 +1,12 @@
+node_modules/
+data/
+!data/.gitkeep
+backups/
+!backups/.gitkeep
+.DS_Store
+*.log
+npm-debug.log*
+.env
+.env.local
+dist/
+build/
